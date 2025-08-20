@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Canvas Barcode Generator",
+  "version": "1.0.0",
+  "description": "Generate 1D barcodes in a <canvas>, save, copy or print them.",
+  "action": {
+    "default_title": "Barcode",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "clipboardWrite", "tabs"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@canvas-barcode-generator",
+      "strict_min_version": "109.0"
+    }
+  }
+}

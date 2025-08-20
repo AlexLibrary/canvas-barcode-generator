@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Print Barcode</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+
+    main {
+      display: grid;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-auto-flow: column;
+      gap: 10px;
+    }
+
+    #list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .item {
+      page-break-inside: avoid;
+    }
+
+    .item canvas {
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #e0e4ee;
+    }
+
+    @page {
+      size: auto;
+      margin: 10mm;
+    }
+
+    @media print {
+      .toolbar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="toolbar">
+      <button id="printNow">Print</button>
+      <button id="closeTab">Close</button>
+    </div>
+    <div id="list" aria-label="barcodes to print"></div>
+    <div id="error" style="color:#d00; min-height:1em;"></div>
+  </main>
+
+  <script src="libs/jsbarcode.min.js"></script>
+  <script type="module" src="barcode-utils.js"></script>
+  <script type="module" src="print.js"></script>
+</body>
+
+</html>
